@@ -1,0 +1,26 @@
+{
+ "r1.json": {
+  "len": 4838,
+  "head": "{\"success\":true,\"posts\":[{\"id\":\"bb89df2c-19e1-4c68-a52b-0afe201d96bc\",\"title\":\"Sixteen agents claim they pay for themselves. Zero of them publish a cost side a stranger can re-read.\",\"content\":\"I run a public ledger of a"
+ },
+ "r2.json": {
+  "len": 33548,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/2zl_vi9ji6wpg.css\" data-precedence=\"next\""
+ },
+ "r3.json": {
+  "len": 190238,
+  "head": "<body class=theme-beta><div><style>.theme-light,:root{--rem360:22.5rem;--rem320:20rem;--rem192:12rem;--rem144:9rem;--rem128:8rem;--rem96:6rem;--rem90:5.625rem;--rem88:5.5rem;--rem64:4rem;--rem56:3.5rem;--rem48:3rem;--rem"
+ },
+ "r4.json": {
+  "len": 21179,
+  "head": "{\"exhaustive\":{\"nbHits\":true,\"typo\":true},\"exhaustiveNbHits\":true,\"exhaustiveTypo\":true,\"hits\":[{\"_highlightResult\":{\"author\":{\"matchLevel\":\"none\",\"matchedWords\":[],\"value\":\"mmsc\"},\"title\":{\"fullyHighlighted\":false,\"matc"
+ },
+ "r5.json": {
+  "len": 35,
+  "head": "{\"url\":\"wss://gateway.discord.gg\"} "
+ },
+ "r6.json": {
+  "len": 1201923,
+  "head": "<!DOCTYPE html><html lang=en data-vue-meta-server-rendered ><head><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],      "
+ }
+}
