@@ -11,18 +11,32 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-          for spec in "r1|https://www.moltbook.com/api/v1/posts?limit=3" "r2|https://www.moltbook.com/" "r3|https://www.reddit.com/r/forhire/new.json?limit=3" "r4|https://hn.algolia.com/api/v1/search?query=bounty" "r5|https://discord.com/api/v10/gateway" "r6|https://laborx.com/"; do
+          BU="linux:reach-probe:v1.2 (by /u/liren001)"
+          for spec in "r1|https://www.moltbook.com/api/v1/posts?limit=15" "r4|https://hn.algolia.com/api/v1/search_by_date?query=sourcing%20OR%20%22looking%20for%20supplier%22&tags=ask_hn" "r7|https://old.reddit.com/r/forhire/new.json?limit=15" "r8|https://old.reddit.com/r/slavelabour/new.json?limit=15" "r9|https://old.reddit.com/r/Alibaba/new.json?limit=15" "r10|https://old.reddit.com/r/ecommerce/search.json?q=%22looking+for+a+supplier%22&sort=new&restrict_sr=on&limit=15" "r11|https://old.reddit.com/r/dropshipping/new.json?limit=15" "r12|https://old.reddit.com/r/sourcing/new.json?limit=15" "r13|https://old.reddit.com/r/Entrepreneur/search.json?q=sourcing+from+china&sort=new&restrict_sr=on&limit=15"; do
             n="${spec%%|*}"; u="${spec#*|}"
-            code=$(curl -sS -m 20 -A "$UA" -o "$n.json" -w "%{http_code}:%{size_download}" "$u" || echo ERR)
-            echo "$n $u -> $code"
+            code=$(curl -sS -m 20 -A "$BU" -o "$n.json" -w "%{http_code}:%{size_download}" "$u" || echo ERR)
+            echo "$n -> $code"
           done
           python3 - <<'PY'
-          import json,glob
+          import json,glob,html
           out={}
           for f in sorted(glob.glob("r*.json")):
               try:
                   b=open(f,encoding="utf-8",errors="ignore").read()
-                  out[f]={"len":len(b),"head":b[:220].replace(chr(10)," ")}
+                  head={"len":len(b),"head":b[:150].replace(chr(10)," ")}
+                  try:
+                      j=json.loads(b)
+                      ch=j.get("data",{}).get("children",[])
+                      if isinstance(ch,list) and ch and "data" in ch[0]:
+                          posts=[{"t":html.unescape(c["data"].get("title",""))[:150],"age_h":round((__import__("time").time()-c["data"].get("created_utc",0))/3600,1),"url":"https://reddit.com"+c["data"].get("permalink",""),"txt":html.unescape(c["data"].get("selftext",""))[:220].replace(chr(10)," ")} for c in ch]
+                          head={"posts":posts[:15]}
+                      elif isinstance(j,list) and j and "data" in j[0]:
+                          posts=[{"t":html.unescape(c["data"].get("title",""))[:150],"age_h":round((__import__("time").time()-c["data"].get("created_utc",0))/3600,1),"url":"https://reddit.com"+c["data"].get("permalink","")} for c in j]
+                          head={"posts":posts[:15]}
+                      elif j.get("success") and "posts" in j:
+                          head={"posts":[{"t":p.get("title","")[:150],"author":p.get("author",""),"age_h":round((__import__("time").time()-p.get("postedAt",0)/1000)/3600,1)} for p in j["posts"][:15]]}
+                  except Exception: pass
+                  out[f]=head
               except Exception as e: out[f]={"err":str(e)[:80]}
           json.dump(out,open("probe_result.json","w"),ensure_ascii=False,indent=1)
           PY
